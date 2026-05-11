@@ -1,0 +1,801 @@
+```html
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-ZESTAW | Platforma Logistyczna</title>
+
+<style>
+
+:root{
+    --bg:#0b1017;
+    --card:#131b25;
+    --card2:#1b2430;
+    --blue:#3b82f6;
+    --green:#10b981;
+    --text:#f1f5f9;
+    --dim:#94a3b8;
+    --border:#243041;
+    --shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI, Arial, sans-serif;
+    background:
+    radial-gradient(circle at top left, rgba(59,130,246,0.15), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(16,185,129,0.12), transparent 25%),
+    #0b1017;
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(9,15,24,0.95);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+}
+
+.header-container{
+    max-width:1600px;
+    margin:auto;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:var(--blue);
+}
+
+nav{
+    display:flex;
+    gap:15px;
+}
+
+nav button{
+    background:none;
+    border:none;
+    color:var(--dim);
+    font-size:16px;
+    cursor:pointer;
+    padding:12px 18px;
+    border-radius:10px;
+    transition:0.25s;
+}
+
+nav button:hover,
+nav button.active{
+    background:rgba(59,130,246,0.15);
+    color:white;
+}
+
+/* BUTTONS */
+
+.btn{
+    padding:14px 22px;
+    border-radius:12px;
+    border:none;
+    cursor:pointer;
+    font-weight:700;
+    transition:0.25s;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,var(--blue),#60a5fa);
+    color:white;
+    box-shadow:0 10px 25px rgba(59,130,246,0.35);
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+}
+
+.btn-outline{
+    background:none;
+    border:1px solid var(--blue);
+    color:var(--blue);
+}
+
+.auth-buttons{
+    display:flex;
+    gap:15px;
+}
+
+/* PAGE */
+
+.page{
+    display:none;
+    max-width:1600px;
+    margin:auto;
+    padding:50px 40px;
+    animation:fade 0.3s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* HERO */
+
+.hero{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:60px;
+    align-items:center;
+    min-height:80vh;
+}
+
+.hero h1{
+    font-size:72px;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:var(--blue);
+}
+
+.hero p{
+    font-size:20px;
+    color:var(--dim);
+    margin-bottom:35px;
+    max-width:700px;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.stat{
+    background:linear-gradient(145deg,var(--card),var(--card2));
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:var(--shadow);
+}
+
+.stat-number{
+    font-size:44px;
+    font-weight:900;
+    color:var(--blue);
+}
+
+.stat-label{
+    margin-top:10px;
+    color:var(--dim);
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+/* TITLES */
+
+.section-title{
+    font-size:46px;
+    margin-bottom:40px;
+}
+
+/* PARTNERS */
+
+.partners-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.partner-card{
+    background:linear-gradient(145deg,var(--card),var(--card2));
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:35px;
+    transition:0.3s;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
+
+.partner-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:5px;
+    background:linear-gradient(90deg,var(--blue),var(--green));
+}
+
+.partner-card:hover{
+    transform:translateY(-10px);
+    border-color:var(--blue);
+    box-shadow:0 25px 50px rgba(0,0,0,0.5);
+}
+
+.partner-card h3{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.partner-card p{
+    color:var(--dim);
+    line-height:1.7;
+}
+
+/* TECH */
+
+.tech-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.tech-card{
+    background:linear-gradient(145deg,var(--card),var(--card2));
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:35px;
+    transition:0.3s;
+}
+
+.tech-card:hover{
+    transform:translateY(-8px);
+    border-color:var(--blue);
+    box-shadow:0 20px 50px rgba(59,130,246,0.2);
+}
+
+.tech-card h3{
+    margin-bottom:18px;
+    font-size:26px;
+}
+
+.tech-card p{
+    color:var(--dim);
+    line-height:1.7;
+}
+
+/* REVIEWS */
+
+.reviews{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+}
+
+.review{
+    background:var(--card);
+    border-radius:20px;
+    border:1px solid var(--border);
+    overflow:hidden;
+}
+
+.review img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.review-content{
+    padding:25px;
+}
+
+.review-content p{
+    color:var(--dim);
+    line-height:1.7;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    padding:40px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-content{
+    width:100%;
+    max-width:900px;
+    background:linear-gradient(145deg,#141c27,#1c2634);
+    border:1px solid var(--border);
+    border-radius:25px;
+    padding:45px;
+    position:relative;
+    animation:popup 0.25s ease;
+    box-shadow:0 30px 60px rgba(0,0,0,0.5);
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:scale(0.9);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:25px;
+    font-size:30px;
+    cursor:pointer;
+    color:var(--dim);
+}
+
+.modal h2{
+    font-size:44px;
+    margin-bottom:20px;
+}
+
+.modal p{
+    color:var(--dim);
+    line-height:1.8;
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+.modal li{
+    margin-bottom:12px;
+    color:#dbeafe;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:100px;
+    padding:35px;
+    border-top:1px solid var(--border);
+    background:#0a1018;
+}
+
+.footer-content{
+    max-width:1600px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--dim);
+}
+
+.creator span{
+    color:var(--blue);
+    font-weight:bold;
+}
+
+@media(max-width:1100px){
+
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .partners-grid,
+    .tech-grid,
+    .reviews{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:50px;
+    }
+
+    .footer-content{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="header-container">
+
+<div class="logo">
+E-<span>ZESTAW</span>
+</div>
+
+<nav>
+<button class="nav-btn active" onclick="switchPage('home', this)">Główna</button>
+<button class="nav-btn" onclick="switchPage('partners', this)">Partnerzy</button>
+<button class="nav-btn" onclick="switchPage('tech', this)">Technologie</button>
+<button class="nav-btn" onclick="switchPage('reviews', this)">Opinie</button>
+</nav>
+
+<div class="auth-buttons">
+
+<button class="btn btn-outline" onclick="openLogin()">
+Login
+</button>
+
+<button class="btn btn-primary" onclick="openRegister()">
+Start
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- HOME -->
+
+<main id="home" class="page active">
+
+<section class="hero">
+
+<div>
+
+<h1>
+Profesjonalna <span>Platforma Logistyczna</span>
+</h1>
+
+<p>
+E-ZESTAW łączy magazyny, firmy logistyczne i pracowników
+w jeden nowoczesny ekosystem analityczny.
+</p>
+
+<button class="btn btn-primary">
+Rozpocznij współpracę
+</button>
+
+</div>
+
+<div class="stats-grid">
+
+<div class="stat">
+<div class="stat-number">7.4 min</div>
+<div class="stat-label">Kompletacja</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">2.1%</div>
+<div class="stat-label">Reklamacje</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">98.7%</div>
+<div class="stat-label">Skuteczność</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">2500+</div>
+<div class="stat-label">Pracowników</div>
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- PARTNERS -->
+
+<main id="partners" class="page">
+
+<h2 class="section-title">
+Partnerzy Strategiczni
+</h2>
+
+<div class="partners-grid">
+
+<div class="partner-card" onclick="openModal('amazon')">
+
+<h3>Amazon WRO1</h3>
+
+<p>
+Największe centrum fulfillment
+w regionie Dolnego Śląska.
+</p>
+
+</div>
+
+<div class="partner-card" onclick="openModal('lg')">
+
+<h3>LG Energy Solution</h3>
+
+<p>
+Produkcja baterii EV
+oraz logistyka automotive.
+</p>
+
+</div>
+
+<div class="partner-card" onclick="openModal('3lp')">
+
+<h3>3LP Fulfillment</h3>
+
+<p>
+Nowoczesne fulfillment center
+dla e-commerce.
+</p>
+
+</div>
+
+</div>
+
+</main>
+
+<!-- TECH -->
+
+<main id="tech" class="page">
+
+<h2 class="section-title">
+Technologie i Systemy
+</h2>
+
+<div class="tech-grid">
+
+<div class="tech-card">
+<h3>Dashboard AI</h3>
+<p>Analiza KPI i wydajności magazynów.</p>
+</div>
+
+<div class="tech-card">
+<h3>Big Data</h3>
+<p>Przetwarzanie danych logistycznych w czasie rzeczywistym.</p>
+</div>
+
+<div class="tech-card">
+<h3>Cyber Security</h3>
+<p>Zaawansowane szyfrowanie i monitoring.</p>
+</div>
+
+<div class="tech-card">
+<h3>Cloud Infrastructure</h3>
+<p>Stabilna infrastruktura oparta na chmurze.</p>
+</div>
+
+<div class="tech-card">
+<h3>Warehouse Monitoring</h3>
+<p>Śledzenie ruchu i efektywności pracowników.</p>
+</div>
+
+<div class="tech-card">
+<h3>Automation Systems</h3>
+<p>Obsługa robotów i automatycznych sorterów.</p>
+</div>
+
+</div>
+
+</main>
+
+<!-- REVIEWS -->
+
+<main id="reviews" class="page">
+
+<h2 class="section-title">
+Opinie użytkowników
+</h2>
+
+<div class="reviews">
+
+<div class="review">
+
+<img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200">
+
+<div class="review-content">
+
+<p>
+<strong>Michał — Team Leader</strong><br><br>
+„System zwiększył wydajność magazynu
+i zmniejszył ilość błędów.”
+</p>
+
+</div>
+
+</div>
+
+<div class="review">
+
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200">
+
+<div class="review-content">
+
+<p>
+<strong>Anna — Studentka</strong><br><br>
+„Świetna analiza danych oraz bardzo nowoczesny interfejs.”
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">✕</span>
+
+<div id="modal-body"></div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="footer-content">
+
+<div>
+© 2026 E-ZESTAW — Platforma logistyczna
+</div>
+
+<div class="creator">
+Site created by <span>Yakuba Dmytro</span>
+</div>
+
+</div>
+
+</footer>
+
+<script>
+
+function switchPage(pageId, btn){
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+
+document.querySelectorAll('.nav-btn').forEach(b=>{
+b.classList.remove('active');
+});
+
+document.getElementById(pageId).classList.add('active');
+
+if(btn){
+btn.classList.add('active');
+}
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+
+function openLogin(){
+
+alert("Panel logowania będzie dostępny wkrótce.");
+
+}
+
+function openRegister(){
+
+alert("Rejestracja użytkowników już w przygotowaniu.");
+
+}
+
+const partnerData = {
+
+amazon: `
+<h2>Amazon WRO1</h2>
+
+<p>
+Jedno z największych centrów logistycznych
+w Europie Środkowej.
+</p>
+
+<ul>
+<li>Robotyka magazynowa</li>
+<li>Automatyczne sortowanie</li>
+<li>Peak Season Operations</li>
+<li>Tysiące przesyłek dziennie</li>
+</ul>
+`,
+
+lg: `
+<h2>LG Energy Solution</h2>
+
+<p>
+Globalny lider produkcji baterii EV
+dla sektora automotive.
+</p>
+
+<ul>
+<li>Produkcja baterii litowo-jonowych</li>
+<li>Międzynarodowa logistyka</li>
+<li>Nowoczesne magazyny</li>
+<li>Supply Chain EV</li>
+</ul>
+`,
+
+"3lp": `
+<h2>3LP Fulfillment</h2>
+
+<p>
+Nowoczesne centrum fulfillment
+dla sklepów internetowych.
+</p>
+
+<ul>
+<li>Kompletacja zamówień</li>
+<li>Obsługa marketplace</li>
+<li>Integracje WMS</li>
+<li>Zwroty i reklamacje</li>
+</ul>
+`
+
+};
+
+function openModal(id){
+
+document.getElementById('modal-body').innerHTML = partnerData[id];
+
+document.getElementById('modal').classList.add('active');
+
+}
+
+function closeModal(){
+
+document.getElementById('modal').classList.remove('active');
+
+}
+
+window.onclick = function(e){
+
+const modal = document.getElementById('modal');
+
+if(e.target === modal){
+closeModal();
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
